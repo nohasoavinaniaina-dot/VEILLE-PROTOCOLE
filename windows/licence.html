@@ -1,1 +1,37 @@
-
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Activation — AROVY Veille & Protocoles</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#0B1F36;color:#EAF2F4;font:15px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+  .card{width:100%;max-width:440px;background:#16304f;border:1px solid #2b4a73;border-radius:16px;padding:24px;text-align:center}
+  h1{margin:10px 0 4px;font-size:21px}
+  p{margin:0 0 14px;color:#9DB4BC;font-size:14px}
+  .code{font:700 27px/1.2 Consolas,"Courier New",monospace;letter-spacing:.06em;background:#10233d;color:#2DD4BF;border-radius:10px;padding:14px 8px;user-select:all}
+  .row{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
+  button{font:inherit;cursor:pointer}
+  .ghost{padding:8px 16px;border-radius:8px;border:1px solid #2b4a73;background:transparent;color:inherit}
+  label{display:block;text-align:left;font-weight:600;font-size:13px;color:#9DB4BC;margin:12px 0 4px}
+  textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #2b4a73;background:#0B1F36;color:#EAF2F4;font:13px Consolas,"Courier New",monospace;resize:none}
+  #msg{min-height:22px;margin:8px 0;color:#FF9AA8;font-weight:600}
+  #go{width:100%;padding:12px;border-radius:10px;border:0;background:#2DD4BF;color:#04161C;font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+  <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#E31B23"/><path d="M28 12v32M12 28h32" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+  <h1>AROVY Veille & Protocoles</h1>
+  <p>Envoyez le code ordinateur ci-dessous pour recevoir votre code d'activation personnel.</p>
+  <div class="code" id="dc">…</div>
+  <div class="row"><button class="ghost" id="copy" type="button">Copier</button></div>
+  <label for="in">Code d'activation</label>
+  <textarea id="in" rows="3" placeholder="Collez le code reçu" autocomplete="off" spellcheck="false"></textarea>
+  <div id="msg"></div>
+  <button id="go" type="button">Activer</button>
+</div>
+<script src="licence-ui.js"></script>
+</body>
+</html>

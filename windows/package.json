@@ -1,0 +1,52 @@
+{
+  "name": "arovy-veille",
+  "productName": "AROVY Veille & Protocoles",
+  "version": "1.0.0",
+  "description": "AROVY Veille & Protocoles (logiciel Windows)",
+  "author": "AROVY Healthcare",
+  "main": "main.js",
+  "private": true,
+  "devDependencies": {
+    "electron": "44.8.0",
+    "electron-builder": "26.15.3",
+    "javascript-obfuscator": "4.1.1"
+  },
+  "build": {
+    "appId": "mg.arovy.veille.desktop",
+    "productName": "AROVY Veille & Protocoles",
+    "artifactName": "AROVY-Veille-Setup.exe",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "licence.js",
+      "licence.html",
+      "licence-ui.js",
+      "licence-preload.js",
+      "app/**",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AROVY Veille & Protocoles",
+      "language": "1036"
+    }
+  }
+}
