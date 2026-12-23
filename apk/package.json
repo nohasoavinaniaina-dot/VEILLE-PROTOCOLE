@@ -1,1 +1,17 @@
-
+{
+  "name": "arovy-veille-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AROVY Veille & Protocoles - application Android (Capacitor)",
+  "dependencies": {
+    "@capacitor/android": "8.5.3",
+    "@capacitor/core": "8.5.3",
+    "@capacitor/device": "8.0.3",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/filesystem": "8.1.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.3",
+    "javascript-obfuscator": "4.1.1"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "appId": "mg.arovy.veille",
+  "appName": "AROVY Veille & Protocoles",
+  "webDir": "www",
+  "backgroundColor": "#08294F",
+  "android": {
+    "allowMixedContent": false
+  }
+}
