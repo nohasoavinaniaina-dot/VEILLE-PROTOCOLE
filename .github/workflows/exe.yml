@@ -1,0 +1,43 @@
+name: Construire le logiciel Windows (.exe)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "windows/**"
+      - ".github/workflows/exe.yml"
+permissions:
+  contents: write
+concurrency:
+  group: exe
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+    working-directory: windows
+jobs:
+  exe:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer les outils
+        run: npm install --no-audit --no-fund
+      - name: Préparer l'application
+        run: node prepare.js
+      - name: Brouiller le code (protection contre la modification)
+        run: node obfuscate.js app/index.html
+      - name: Construire l'installateur Windows
+        run: npx electron-builder --win nsis --x64 --publish never -c.extraMetadata.version=1.0.${{ github.run_number }}
+      - name: Publier l'installateur (page Releases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la dist
+          gh release delete exe-latest --yes --cleanup-tag || true
+          gh release create exe-latest dist/AROVY-Veille-Setup.exe --title "AROVY Veille & Protocoles (logiciel Windows)" --notes "Version ${{ github.run_number }}. Télécharger AROVY-Veille-Setup.exe puis l'ouvrir sur l'ordinateur Windows."
